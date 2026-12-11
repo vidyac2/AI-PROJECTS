@@ -15,5 +15,6 @@ llm= ChatOllama(model=model_name)
 
 passer = StrOutputParser()
 chain = prompt_temp | llm | passer
-response = chain.invoke({"system":"kannada","user_prompt":"explane kannada meaning "})
-print(response)
+
+for chunk in chain.stream({"system":"kannada","user_prompt":"explane kannada meaning "}):
+    print(chunk,end="",flush=True)
